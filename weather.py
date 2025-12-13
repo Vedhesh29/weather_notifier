@@ -17,28 +17,20 @@ def give_periods():
 
     forecast =  requests.get(area_forecast_url, headers=headers).json()
     periods = forecast["properties"]["periods"]
-
+    
+    
     return periods
+    
 
 
 
 def get_morning_weather(periods):
     for p in periods:
-        name = p["name"]
+        if p["isDaytime"]:
+            return p["detailedForecast"]
 
-        if "Night" in name:
-            continue
+    return "No daytime forecast found"
 
-        if "This" in name:
-            continue
-
-        if "Tonight" in name:
-            continue
-
-        return p["detailedForecast"]   
-    
-    return None
-       
 
 
 

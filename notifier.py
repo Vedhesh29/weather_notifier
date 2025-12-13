@@ -10,6 +10,7 @@ telegram_id = os.getenv("TELEGRAM_ID")
 
 periods = give_periods()
 
+
 MESSAGE = get_morning_weather(periods)
 
 url = f"https://api.telegram.org/bot{telegram_token}/sendMessage"
